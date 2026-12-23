@@ -1,0 +1,52 @@
+1) Create the following table
+  	Salary table 
+   	Empno numeric(3)
+   	Ename varchar(20)
+   	Hiredate date
+   	Sal number(10,2)
+  
+ create table Salary 
+    (
+      Empno numeric(3),
+      Ename varchar(20),
+      Hiredate date,
+      Sal decimal(10,2)
+    );
+
+2) Insert 5 records in the table
+
+    insert into Salary (Empno, Ename, Hiredate, Sal) 
+    values 
+    (101, 'Abhay', '2020-01-15', 900.00),
+    (102, 'Rhitik', '2021-03-20', 200000.00),
+    (103, 'Virat', '2019-07-10', 300000.00),
+    (104, 'Komal', '2022-05-25', 45000.00),
+    (105, 'Sachin', '2023-02-12', 20000.00);
+
+3) Add a new column commission in the table with the data type  number(10,2)
+
+  	>alter table Salary add commission decimal(10,2);
+
+4) Add a new column mgr in the table with the data type  number(4)
+
+ 	>alter table Salary add mgr numeric(4);
+
+5) Add a primary key constraint for empno column
+
+	>alter table Salary add constraint pk_salary_empno primary key (Empno);
+
+6) Add  a check constraint for sal column as sal > 1000
+
+ 	>alter table Salary add constraint chk_salary_sal check (Sal > 1000);
+
+7) Add  a check constraint for comm column as  comm < 100000
+
+ 	>alter table Salary add constraint chk_salary_commission check (commission < 100000);
+
+8) Modify the size for ename column to be varchar2(40)
+
+ 	>alter table Salary modify Ename varchar(40);
+
+9) drop hiredate column
+
+ 	>alter table Salary drop column Hiredate;

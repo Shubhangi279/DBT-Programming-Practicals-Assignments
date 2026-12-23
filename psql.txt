@@ -1,0 +1,209 @@
+1.
+delimiter ##
+create procedure loop_demo(num1 int)
+begin
+set @counter := 1;
+while @counter <= num1
+do select @counter;
+set @counter := @counter+1;
+end while;
+end
+##
+
+exe - delimiter ;
+      call loop_demo(20);
+
+2.delimiter ##
+create procedure loop_name(name varchar(20))
+begin
+set @counter := 1;
+while @counter <= 10
+do 
+select name;
+set @counter := @counter + 1;
+end while;
+end
+##
+
+delimiter ;
+call loop_name('harsh');
+
+3.delimiter ##
+create procedure loop_table1(num int)
+begin
+set @counter := 1;
+while @counter <= 10
+do 
+select num * @counter as "table of 5";
+set @counter := @counter + 1;
+end while;
+end
+## 
+
+
+delimiter ;
+call loop_table1(5);
+
+
+4.
+delimiter ##
+create procedure loop_demo1(num1 int)
+begin
+set @counter := 1;
+while @counter <= num1
+do 
+if (@counter % 2 != 0 )then
+select @counter;
+end if;
+set @counter := @counter+1;
+end while;
+end
+##
+
+delimiter ;
+call loop_demo1(10);
+
+5.
+delimiter ##
+create procedure loop_demo3(num1 int)
+begin
+set @counter := 1;
+while @counter <= num1
+do 
+if (@counter % 2 = 0 )then
+select @counter;
+end if;
+set @counter := @counter+1;
+end while;
+end
+##
+
+delimiter ;
+call loop_demo3(15);
+
+6.
+delimiter ##
+create procedure loop_demo4(num1 int)
+begin
+set @counter := 20;
+while @counter <= num1
+do 
+if (@counter % 2 = 0 )then
+select @counter;
+end if;
+set @counter := @counter+1;
+end while;
+end
+##
+
+delimiter ;
+call loop_demo4(40);
+
+PROCEDURE
+1&2.
+delimiter ##
+create procedure num_check1(num1 int)
+begin
+declare result varchar(20);
+if num1 >= 0 then
+set @result := 'Num1 is positive';
+else 
+set @result := 'Num 1 is negative';
+end if;
+select @result;
+end
+##
+
+delimiter ;
+call num_check1(5);
+
+3.
+     delimiter ##
+create procedure salaryinc1(sal int,p_empno int)
+   
+     begin
+     declare current_sal int;
+     if sal < 2000 then
+     update emp
+     set sal = sal + 500
+       WHERE empno = p_empno;
+     end if;
+     end
+     ##
+
+ delimiter ;
+ call salaryinc1(1000, 7369);
+
+4.
+    delimiter ##
+create procedure salaryinc3(p_empno int)
+     begin
+     declare current_sal int;
+     if sal < 2000 then
+     delete from emp where empno=p_empno;
+     end if;
+     end
+     ##
+
+delimiter ;
+call salaryinc3(950, 7900);
+
+
+ 5. delimiter ##
+create procedure dept(p_deptno int)
+     begin
+    SELECT * 
+    FROM emp 
+    WHERE deptno = p_deptno;
+     end
+     ##
+
+ delimiter ;
+ call dept(20);
+
+6.
+delimiter ##
+create procedure dept1(p_job varchar(20))
+     begin
+    SELECT * 
+    FROM emp 
+    WHERE job = p_job;
+     end
+     ##
+
+ delimiter ;
+ call dept1('ANALYST');
+
+7.
+delimiter ##
+create procedure salaryinc4(salI int,p_empno int)
+   
+     begin
+
+   
+     update emp
+     set sal = sal + salI
+       WHERE empno = p_empno;
+    
+     end
+     ##
+
+delimiter;
+call salaryinc4(5000, 7369);
+
+8.
+DELIMITER ##
+
+CREATE PROCEDURE deptsalary(IN p_deptno INT)
+BEGIN
+    SELECT 
+        SUM(sal) AS Total_Salary,
+        MAX(sal) AS Max_Salary,
+        MIN(sal) AS Min_Salary
+    FROM emp
+    WHERE deptno = p_deptno;
+END
+##
+
+delimiter ;
+mysql> call deptsalary(30);

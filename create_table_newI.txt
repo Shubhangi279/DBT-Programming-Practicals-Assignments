@@ -1,0 +1,66 @@
+1) Create the following tables:
+
+a. Table Name : Client_master1
+   Description: Use to store information about client. 
+
+    create table Client_master1 
+    (
+       client_no varchar(6) primary key,
+       name varchar(20) not null,
+       address1 varchar(30),
+       address2 varchar(30),
+       city varchar(15),
+       state varchar(15),
+       pincode numeric(6),
+       bal_due numeric(10,2),
+       constraint chk_client_no check (client_no LIKE 'C%')
+    );
+
+
+b. Table Name : product_master1
+   Description: Use to store information about products.
+
+    CREATE TABLE Product_master1 
+    (
+       product_no varchar(6) primary key,
+       description varchar(50) not null,
+       profit_percent numeric(3,2) not null,
+       unit_measure varchar(10) not null,
+       qty_on_hand numeric(7) not null,
+       record_lvl numeric(8) not null,
+       sell_price numeric(8,2) not null,
+       cost_price numeric(8,2) not null,
+       constraint chk_product_no check (product_no like 'P%'),
+       constraint chk_sell_price check (sell_price > 0),
+       constraint chk_cost_price check (cost_price > 0)
+    ); 
+
+
+2. Insert the following data into their respective tables using the SQL insert statement:
+
+a. Data for client_master1  table
+
+    insert into Client_master1
+    (client_no, name, city, pincode, state, bal_due)
+    values
+    ('C00001', 'Ivan Bayross', 'Bombay', 400054, 'Maharashtra', 15000),
+    ('C00002', 'Vandana Saitwal', 'Madras', 780001, 'Tamil Nadu', 0),
+    ('C00003', 'Pramada Jaguste', 'Bombay', 400057, 'Maharashtra', 5000),
+    ('C00004', 'Basu Navindgi', 'Bombay', 400056, 'Maharashtra', 0),
+    ('C00005', 'Ravi Sreedharan', 'Delhi', 100001, 'Delhi', 2000),
+    ('C00006', 'Rukmini', 'Bombay', 400050, 'Maharashtra', 0);
+
+b. Data for Product_master1 Table:
+   
+    insert into Product_master1
+    (product_no, description, profit_percent, unit_measure, qty_on_hand, record_lvl, sell_price, cost_price)
+    VALUES
+    ('P00001', '1.44 Floppies', 5, 'Piece', 100, 20, 525, 500),
+    ('P03453', 'Monitors', 6, 'Piece', 10, 3, 12000, 11280),
+    ('P06734', 'Mouse', 5, 'Piece', 20, 5, 1050, 1000),
+    ('P07865', '1.22 Floppies', 5, 'Piece', 100, 20, 525, 500),
+    ('P07868', 'Keyboards', 2, 'Piece', 10, 3, 3150, 3050),
+    ('P07885', 'CD Drive', 2.5, 'Piece', 10, 3, 5250, 5100),
+    ('P07965', '540 HDD', 4, 'Piece', 10, 3, 8400, 8000),
+    ('P07975', '1.44 Drive', 5, 'Piece', 10, 3, 1050, 1000),
+    ('P08865', '1.22 Drive', 5, 'Piece', 2, 3, 1050, 1000);

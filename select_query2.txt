@@ -1,0 +1,196 @@
+1) Select the Employee in department 30
+	> select ename from emp
+	> where deptno = 30;
+
+2)List the names, numbers and department of all clerks
+        >select ename, empno, deptno from emp
+        >where job = 'Clerk';
+
+3)Find the department numbers and the name of employee of all dept with Deptno greater or equal to 20
+	>select ename from emp
+    	>where deptno >= 20;
+
+4)Find the Employee whose commission is greater than their salary
+	>select ename from emp
+    	>where comm > sal;
+
+5)Find the Employee whose commission is greater than 60 percent of their salary.
+	>select ename from emp
+        >where comm > 0.06 * sal;
+
+6)Find the Employee whose commission is greater than 50 percent of their salary.
+	>select ename from emp
+    	>where comm > 0.05 * sal;
+
+7)List the name, job and salary of all employees in dept 20 who earn more than 2000:
+	>select ename, job, sal from emp
+    	>where deptno = 20
+    	>AND sal > 2000;
+
+8)Find all salesman in dept 30 whose salary is greater than or equal to Rs. 1500:
+	>select *from emp
+    	>where job = 'Salesman' AND deptno = 30 AND sal >= 1500;
+
+9)Find all the Employee whose job is either a president or manager.
+	>select * from emp
+    	>where job in ('President', 'Manager');
+
+10)Find all managers who are not in dept 30:
+	>select * from emp
+    	>where job = 'Manager' AND deptno <> 30;
+
+11)Find details of all manegers and clerks in dept 10:
+         > select * from emp
+         > where deptno = 10
+         > AND job IN ('MANAGER', 'CLERK');
+
+12)Find details of all manager (in any dept) and all clerks in dept 10:
+         > select * from emp
+         > WHERE job = 'MANAGER'
+         > OR ( job = 'CLERK' AND deptno = 10);
+
+13)Find the details of all managers in dept 10 and all clerks in dept 20:
+         >select * from emp
+         > where (job = 'Manager' AND deptno = 10) OR (job = 'CLERK' AND deptno = 20) ;
+
+14)Find the details of all the managers in dept 10, all clerk in dept 20:
+        > select * from emp
+        > where (job = 'Manager' AND deptno = 10) OR (job = 'CLERK' AND deptno =20) ;
+
+15)And all employees who are neither clerks nor manager but whose salary is greater than or  equal to RS.2000:
+        > select * from emp
+        >where (job = 'Manager' AND deptno = 10) OR (job = 'CLERK' AND deptno =         20) OR (job NOT IN ('CLERK','MANAGER') AND sal>= 2000);
+
+16)find the names of everyone in deptno 20 who is neither a clerk nor a manager:
+        > select * from emp
+        >where deptno = 20
+        >AND job NOT IN ('CLERK', 'MANAGER');
+
+17)find the employee who earns between RS. 1200 and RS. 1400:
+     	>select * from emp
+        >where sal BETWEEN 1200 AND 1400;
+
+18)find the employees who are clerks,,analyst or salesman:
+ 	>select * from emp
+    	>where job in ('CLERK', 'ANALYST',  'SALESMAN');
+
+19)find the employees who are not clerks,,analyst or salesman:
+        >select * from emp
+    	>where job NOT in ('CLERK', 'ANALYST',  'SALESMAN');\
+
+20)find the employees who do not receive a commission:
+        >select * from emp
+        >where comm is NULL;
+
+21)find the employee whose commission is RS.0:
+        >select * from emp
+        >where comm = 0;
+
+22)find the different jobs of the employees receiving commission:
+        > SELECT DISTINCT job
+    	>FROM emp
+    	>WHERE comm IS NOT NULL;
+
+23)find all employees who do not receive a commission or whose commission is 
+   less than RS.100
+ 	>select * from emp
+    	>where comm is NULL or comm < 100; 
+
+24)All Employees not receiving commissions are entailed to Rs. 250, Show the net earnings of all employees:
+	>select ename, sal, comm, sal + IFNULL(comm, 250) 
+	>as net_earnings from emp;
+
+25) Find all employees whose total earnings are greater than Re. 2000:
+	>select * from emp
+    	>where sal + IFNULL(comm, 0) > 2000;
+
+26) Find all employees whose names begins with m:
+	>select * from emp
+    	>where ename like 'M%';
+
+27) Find all employees whose names end with m:
+	>select * from emp
+	>where ename like '%M';
+
+28) Find all employees whose names contain the letter m in any case:
+	>select * from emp
+	>where ename like '%M%';
+
+29) Find the employees whose names are 6 characters long and end with n:
+	>select * from emp
+	>where ename like '______N';
+
+30) Find the employees who have the letter I as the 2nd letter in their name:
+	>select * from emp
+	>where ename like '__I%';
+
+31) Find all employees hired in month of February (of any year).
+	>select * from emp
+    	>where Month(hiredate) = 2;
+
+32)Find all employees who were hired on the last day of the month. 
+	>select * from emp
+    	>where hiredate = last_day(hiredate);
+
+33)Find the employees who were hired more than 12 years ago.
+	>select * from emp
+    	>where hiredate < date_sub(curdate(), interval 12 year);
+
+34)Find the managers hired in the year 1981.
+	>select * from emp
+    	>where job = 'Manager' and year(hiredate) = 1981;
+
+35)Display the length of the name of all employees.
+	>select ename, length(ename) as name_length from emp;
+
+36)Show the first three characters of the names of all employees.
+	>select ename, SUBSTRING(ename, 1,3)AS first_three FROM emp;
+
+37)Display the names of all employees with any 'a'.
+        >select ename FROM emp WHERE ename LIKE'%a%';
+
+38)Display the names of all employees and the position at which the string 'ar' occurs in the name.
+        >SELECT ename, LOCATE('ar', LOWER(ename)) AS position FROM emp Where LOWER(ename) LIKE '%ar%';
+
+39)Show the salary of all employees rounding it to the nearest Rs. 1000.
+        >SELECT ename,sal,ROUND(sal, -3) AS rounded_salary FROM emp;
+
+40)Display the name of all employees, and their bonus. Assume each Employee gets a bonus of 20 percent of his salary subject to the Maximum of Rs. 500.
+        >SELECT ename, sal, LEAST(sal*0.20,500) AS bonus FROM emp;
+ 
+41)Display the name of all employees, and their bonus. Assume each employee gets a bonus of 20 percent of his salary subject to the Maximum of Rs. 200.
+        >SELECT ename,sal,LEAST(sal*0.20,500) AS bonus FROM emp;
+            
+42)Show the names of all employees, and the date on which they completed 20 years of services.
+        >SELECT ename, hiredate,
+         DATE_ADD(hiredate,INTERVAL 20 YEAR)AS compleated_20_years FROM emp;
+
+43)For each employee display the number of days passed since the employee joined the company.
+        > SELECT ename, hiredate,
+        >DATEDIFF(CURDATE(),hiredate) AS
+        >days_passed FROM emp;
+
+44)For each employee display the number of months passed since the Employee joined the company.
+        >SELECT ename, hiredate,
+        >TIMESTAMPDIFF(MONTH,hiredate,CURDATE()) AS months_passed FROM emp;
+
+45)Display the details of all employees, sorted on the names.
+        >SELECT * FROM emp ORDER BY ename;
+
+46)Display the name of all employees, based on their hiredate, with the oldest employee coming first.
+        > SELECT * FROM emp ORDER BY hiredate ASC;
+
+47)Display the names, job and salary of all employees sorted on jobs and Salary.
+        >SELECT * FROM emp 
+        >ORDER BY hiredate ASC;
+
+48)Display the names, job and salary of all employees, sorted on jobs and within job, sorted on the descending order of salary.
+        >SELECT ename, job, sal FROM emp
+        >ORDER BY job ASC, sal DESC;
+
+49)Display the names, job and salary of all employees, sorted on Descending order of job and within job, sorted on the descending order of salary.
+        >SELECT ename, job, sal FROM emp
+        >ORDER BY job DESC, sal DESC;
+
+50)Display the name, month and year of all employees, sorted on the month of their hire date irrespective of the year.
+        > SELECT ename, MONTH(hiredate) AS month, YEAR(hiredate) AS year FROM emp      ORDER BY MONTH(hiredate);

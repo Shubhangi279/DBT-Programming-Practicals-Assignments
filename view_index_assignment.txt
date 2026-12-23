@@ -1,0 +1,44 @@
+create table Salary2(
+    -> Empono int,
+    -> ename varchar(20),
+    -> Hiredate date,
+    -> sal decimal(10, 2)
+    -> );
+
+desc Salary2;
+
+create view salary2_view AS
+    -> select Empono, Ename, Hiredate, sal
+    -> FROM Salary2;
+
+insert into salary2_view
+    -> values(101,'ADITI', '2024-01-10', 25000.00);
+
+ insert into salary2_view
+    -> values(102,'SHUBH', '2024-02-15', 30000.00);
+
+> select * from salary2_view;
+
+ update salary2_view
+    -> set Ename = 'SAISHA'
+    -> where Empono = 101;
+
+ delete from salary2_view;
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> select * from salary2_view;
+Empty set (0.00 sec)
+
+mysql> drop view salary2_view;
+Query OK, 0 rows affected (0.01 sec)
+
+ create index idx_ename
+    -> on Salary2 (Ename DESC)
+    -> ;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> drop index idx_ename on Salary2;
+Query OK, 0 rows affected (0.02 sec) sold_bike
+
+

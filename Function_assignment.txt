@@ -1,0 +1,107 @@
+1.Accept an employee name from the user and return the total salary for the same employee:
+
+	create function or replace emp_sal(p_name in varchar)
+	returns number
+	deterministic
+	is
+		annsal number;
+	begin
+		select sal + NVL(comm, 0)
+		into annsal from emp
+		where upper(ename) = upper(p_name);
+		return annsal;
+	end;
+	/
+		
+	select emp_sal('&ename') AS salary from dual;
+
+2.Accept a department number from the user and return the total salary for the same department.
+	
+	create or replace function total_sal(
+    		p_deptno in number)
+		return number
+		is
+    			v_total number;
+	begin
+    		select sum(sal) into v_total
+    		from emp
+    		where deptno = p_deptno;
+
+    		return v_total;
+	end;
+	/
+
+	select total_sal(&deptno) as total_salary from dual;
+
+3.Accept a department number from the user and return the average salary for the same department.
+
+	create or replace function avg_sal(
+    		p_deptno in number)
+		return number
+		is
+    			v_avg number;
+	begin
+    		select avg(sal) into v_avg
+    		from emp
+    		where deptno = p_deptno;
+
+    		return v_avg;
+	end;
+	/
+
+	select avg_sal(&deptno) as average_salary from dual;
+
+
+4.Accept a department number from the user and return the minimum salary for the same department.
+
+	create or replace function min_sal(
+    		p_deptno in number)
+		return number
+		is
+    			v_min number;
+	begin
+    		select min(sal) into v_min
+    		from emp
+    		where deptno = p_deptno;
+
+    		return v_min;
+	end;
+	/
+
+	select min_sal(&deptno) as minimum_salary from dual;
+
+
+5.Accept a department number from the user and return the total number of employees working in the same department.
+
+	create or replace function total_emp(
+    		p_deptno in number)
+		return number
+		is
+    			v_count number;
+	begin
+    		select count(*) into v_count
+    		from emp
+    		where deptno = p_deptno;
+
+    		return v_count;
+	end;
+	/
+
+	select total_emp(&deptno) as total_employees from dual;
+
+
+6.Accept a job from the user and return the total number of employees working in the same job.
+
+	create or replace function job_emp(
+    		p_job in varchar2)
+		return number
+		is
+    			v_count number;
+	begin
+    		select count(*) into v_count
+    		from emp
+    		where job = p_job;
+
+    		return v_count;
+	end;
+	/
